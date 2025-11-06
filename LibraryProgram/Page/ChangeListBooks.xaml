@@ -1,0 +1,121 @@
+﻿<Window x:Class="LibraryProgram.ChangeListBooks"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LibraryProgram"
+        mc:Ignorable="d"
+        Title="ChangeListBooks" Height="620" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <!--Шапка с логотипом и названием окна-->
+        <Border Grid.Row="0"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Background="#FFFB009E">
+            <!--Заголовок-->
+            <TextBlock Text="Добавление (редактирование) книги"
+                       VerticalAlignment="Center"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       FontSize="30" />
+        </Border>
+
+        
+        <TextBlock Grid.Row="1"
+                   Grid.Column="0"
+                   Text="Название книги: "
+                   FontFamily="Segoe UI"
+                   FontSize="20"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right">
+        </TextBlock>
+        <TextBox x:Name="titleBooksBox"
+                 Grid.Row="1"
+                 Grid.Column="1"
+                 Width="350"
+                 Height="30"
+                 VerticalAlignment="Center"
+                 HorizontalAlignment="Center"               
+                 FontSize="20"/>
+
+      
+        <TextBlock Grid.Row="2"
+                   Grid.Column="0"
+                   Text="Жанр:"
+                   FontFamily="Segoe UI"
+                   FontSize="20"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right">
+        </TextBlock>
+        <ComboBox x:Name="genreBooksBox"
+                  Grid.Row="2"
+                  Grid.Column="1"
+                  Width="350"
+                  Height="30"
+                  VerticalAlignment="Center"
+                  HorizontalAlignment="Center"
+                  FontSize="20"/>
+        
+        <TextBlock Grid.Row="3"
+                   Grid.Column="0"
+                   Text="Год издания: "
+                   FontFamily="Segoe UI"
+                   FontSize="20"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right">
+        </TextBlock>
+        <TextBox x:Name="publicationYearBox"
+                 Grid.Row="3"
+                 Grid.Column="1"
+                 Width="350"
+                 Height="30"
+                 VerticalAlignment="Center"
+                 HorizontalAlignment="Center"
+                 FontSize="20"/>
+  
+        <TextBlock Grid.Row="4"
+                   Grid.Column="0"
+                   Text="ISBN: "
+                   FontFamily="Segoe UI"
+                   FontSize="20"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right">
+        </TextBlock>
+        <TextBox x:Name="isbnBox"
+                 Grid.Row="4"
+                 Grid.Column="1"
+                 Width="350"
+                 Height="30"
+                 VerticalAlignment="Center"
+                 HorizontalAlignment="Center"
+                 FontSize="20"/>
+        <!--Кнопка Назад-->
+        <Button x:Name="CloseWindow"
+                Grid.Row="5"
+                Grid.Column="0"
+                Style="{StaticResource styleButton}"
+                Content="Назад"              
+                Click="CloseWindowClick"/>
+
+        <!--Кнопка сохранения изменений-->
+        <Button x:Name="saveChanged"
+                Grid.Row="5"
+                Grid.Column="1"
+                Style="{StaticResource styleButton}"
+                Content="Сохранить"               
+                Click="SaveChangedClick"/>
+    </Grid>
+</Window>
